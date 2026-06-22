@@ -1,0 +1,145 @@
+/* ============================================================
+   FEATURES SECTION
+   ============================================================ */
+.features {
+  position: relative;
+  background: linear-gradient(180deg, var(--clr-bg) 0%, var(--clr-bg-alt) 100%);
+}
+
+.features-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.features-header .section-desc {
+  margin: 0 auto;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.feature-card {
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clr-blue-light), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.feature-card:hover {
+  border-color: var(--clr-border-glow);
+  background: var(--clr-surface-2);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card), 0 0 30px var(--clr-blue-glow);
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.25rem;
+  flex-shrink: 0;
+}
+
+.icon-blue   { background: rgba(37,99,235,0.15);  border: 1px solid rgba(37,99,235,0.2); }
+.icon-purple { background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.2); }
+.icon-green  { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.2); }
+.icon-gold   { background: rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.2); }
+.icon-red    { background: rgba(239,68,68,0.15);  border: 1px solid rgba(239,68,68,0.2); }
+.icon-teal   { background: rgba(20,184,166,0.15); border: 1px solid rgba(20,184,166,0.2); }
+
+.feature-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+  color: var(--clr-text);
+}
+
+.feature-desc {
+  color: var(--clr-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 1024px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .features-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   STATS TICKER BAND
+   ============================================================ */
+.ticker-band {
+  background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(139,92,246,0.08));
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 1.25rem 0;
+  overflow: hidden;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 4rem;
+  animation: ticker 30s linear infinite;
+  width: max-content;
+}
+
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ticker-icon {
+  font-size: 1.2rem;
+}
+
+.ticker-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--clr-text-muted);
+}
+
+.ticker-val {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-blue-light);
+}
+
+.ticker-sep {
+  color: var(--clr-border);
+  font-size: 1.5rem;
+  margin: 0 1rem;
+}
